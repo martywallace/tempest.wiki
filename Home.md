@@ -4,6 +4,7 @@ Tempest is a tiny framework that bundles routing, templating, and some helpers f
 
 ## Contents
 
+* [Configuration](Configuration)
 * [Routing](Routing)
 * [Templating](Templating)
 * [Helpers](Helpers)
