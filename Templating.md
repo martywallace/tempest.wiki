@@ -26,10 +26,28 @@ The provided templating markup is pretty typical, for example:
 {{ item.prop }}                - A nested value of an array or object.
 {{ item.func() }}              - The result of a function called on an object.
 {{ @context.prop }}            - A value allocated to a given context.
-{{ @context.func() }}          - The result of a function called in a given context.
+{{ @context.func() }}          - The result of a function called in a given
+                                 context.
 {{ item.nested.func().prop }}  - A value on an array object returned by
                                  a nested function.
 {{ value : hook }}             - A value altered by a hook.
 {{ func() : hookA : hookB }}   - The result of a function altered by hookA,
                                  then by hookB.
+</pre>
+
+### Usage &amp; binding
+
+Data is bound to a template using the `bind()` method. A simple example to provide a value for `{{ value }}` would be:
+
+<pre>
+$template = Template::create("Hello {{ value }}!");
+$template->bind(["value" => "Marty"]);
+</pre>
+
+Binding can be locked to tokens that begin with a context name, defined by `{{ @contextName.thing }}`. To use contextual data binding, provide a context name as the 2nd argument of `bind()`:
+
+<pre>
+$template = Template::create("Hello {{ @marty.name }}, meet {{ @daniel.name }}.");
+$template->bind(["name" => "Marty"], "marty");
+$template->bind(["name" => "Daniel"], "daniel");
 </pre>
