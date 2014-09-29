@@ -1,5 +1,3 @@
-# Configuration
-
 Tempest manages site configuration via a <code>config.php</code> file located in the app root. The configuration should contain data that may need to be changed easily across the application, routes, database connection details, etc.
 
 By default, the site configuration allows you to define the [routes](Routing) used by the application, paths to files and directories used by the application, the title and the timezone.
