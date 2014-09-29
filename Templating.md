@@ -60,3 +60,37 @@ Many of the Template methods are chainable, allowing you write the above sample 
 $template->bind(["name" => "Marty"], "marty")
     ->bind(["name" => "Daniel"], "daniel");
 </pre>
+
+### Batching
+
+Batching allows you to take an array of elements and bind each one to a copy of a template, then return the merged copies as a whole. For example, given then template:
+
+<pre>
+&lt;li&gt;{{ first }} {{ last }}&lt;/li&gt;
+</pre>
+
+We can provide an array of multiple nested arrays with the keys `first` and `last` using the `batch()` method:
+
+<pre>
+$batch = $template->batch([
+    ["first" => "Marty", "last" => "Wallace"],
+    ["first" => "John", "last" => "Smith"],
+    ["first" => "Jane", "last" => "Citizen"]
+]);
+</pre>
+
+Which assign `$batch` a new template with the following content:
+
+<pre>
+&lt;li&gt;Marty Wallace&lt;/li&gt;
+&lt;li&gt;John Smith&lt;/li&gt;
+&lt;li&gt;Jane Citizen&lt;/li&gt;
+</pre>
+
+The 2nd argument of `batch()` allows you to define an alternate template to use if the collection provided was empty:
+
+<pre>
+$batch = $template->batch([], Template::create("&lt;li&gt;No results.&lt;/li&gt;"));
+</pre>
+
+If the 2nd argument is omitted and the collection is empty, the result template will be empty.
