@@ -117,3 +117,21 @@ $batch = $template->batch([], Template::create("&lt;li&gt;No results.&lt;/li&gt;
 </pre>
 
 If the 2nd argument is omitted and the collection is empty, the result template will be empty.
+
+### Hooks
+
+Hooks allow bound data to be manipulated via the template markup. Hooks are added to a template token using `: hook` syntax, e.g.
+
+<pre>
+{{ id : sha1 }}
+</pre>
+
+This will call a static method named `sha1` on `Tempest\Templating\Hooks`. The value of `id` is passed to this method, and the final value inserted into the template will be its return value.
+
+You are able to call unlimited hooks by appending more `: hook` statements, e.g.
+
+<pre>
+{{ email : lcase : sha1 }}
+</pre>
+
+The hooks are applied to the value in the order they are defined. This means that the above line convert the value of `email` to lower-case *first*, then hash that lower-case value using the SHA1 algorithm.
