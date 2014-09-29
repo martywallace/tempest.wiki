@@ -102,7 +102,7 @@ $batch = $template->batch([
 ]);
 </pre>
 
-Which assign `$batch` a new template with the following content:
+Which assigns to `$batch` a new template with the following content:
 
 <pre>
 &lt;li&gt;Marty Wallace&lt;/li&gt;
