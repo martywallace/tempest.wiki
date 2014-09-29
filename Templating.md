@@ -47,7 +47,7 @@ $template->bind(["value" => "Marty"]);
 Binding can be locked to tokens that begin with a context name, defined by `{{ @contextName.thing }}`. To use contextual data binding, provide a context name as the 2nd argument of `bind()`:
 
 <pre>
-$template = Template::create("Hello {{ @marty.name }}, meet {{ @daniel.name }}.");
+$template = Template::create("Hello {{ @marty.name }} & {{ @daniel.name }}.");
 $template->bind(["name" => "Marty"], "marty");
 $template->bind(["name" => "Daniel"], "daniel");
 </pre>
