@@ -21,12 +21,13 @@ public function home(Request $request)
 The provided templating markup is pretty typical, for example:
 
 <pre>
-{{ value }}                       - A value.
-{{ func() }}                      - The result of a function call.
-{{ item.prop }}                   - A nested value of an array or object.
-{{ item.func() }}                 - The result of a function called on an object.
-{{ @context.prop }}               - A value allocated to a given context.
-{{ item.nested.func().prop }}     - A value on an array object returned by a nested function.
-{{ value : hook }}                - A value altered by a hook.
-{{ func() : hookA : hookB }}      - A value altered by hookA, then that value by hookB.
+{{ value }}                    - A value.
+{{ func() }}                   - The result of a function call.
+{{ item.prop }}                - A nested value of an array or object.
+{{ item.func() }}              - The result of a function called on an object.
+{{ @context.prop }}            - A value allocated to a given context.
+{{ item.nested.func().prop }}  - A value on an array object returned by
+                                 a nested function.
+{{ value : hook }}             - A value altered by a hook.
+{{ func() : hookA : hookB }}   - A value altered by hookA, then by hookB.
 </pre>
