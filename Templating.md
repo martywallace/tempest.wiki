@@ -135,3 +135,18 @@ You are able to call unlimited hooks by appending more `: hook` statements, e.g.
 </pre>
 
 The hooks are applied to the value in the order they are defined. This means that the above line convert the value of `email` to lower-case *first*, then hash that lower-case value using the SHA1 algorithm.
+
+### Markers
+
+There are a small handful of 'markers' that can be added to the front of a token value. These markers provide some common behaviour without the need of overly verbose hooks. Any number of markers may be added to a token, the syntax being:
+
+<pre>
+{{ ?value }}
+{{ *!func() }}
+</pre>
+
+The current available markers are:
+
+* `?` - If the final value is `null`, replace the token with an empty string instead of the text `"null"`.
+* `!` - Escape the final value. This is the same as using `htmlspecialchars` on the value and is essential when displaying user input in a template (e.g. if you have a `user-comment.html` template).
+* `*` - If the token did not have a value bound to it, replace it with an empty string.
