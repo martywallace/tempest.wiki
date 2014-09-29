@@ -51,3 +51,11 @@ $template = Template::create("Hello {{ @marty.name }}, meet {{ @daniel.name }}."
 $template->bind(["name" => "Marty"], "marty");
 $template->bind(["name" => "Daniel"], "daniel");
 </pre>
+
+### Chaining
+
+Many of the Template methods are chainable, allowing you write the above sample like so:
+
+<pre>
+$template->bind(["name" => "Marty"], "marty")->bind(["name" => "Daniel"], "daniel");
+</pre>
