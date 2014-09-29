@@ -134,11 +134,11 @@ You are able to call unlimited hooks by appending more `: hook` statements, e.g.
 {{ email : lcase : sha1 }}
 </pre>
 
-The hooks are applied to the value in the order they are defined. This means that the above line convert the value of `email` to lower-case *first*, then hash that lower-case value using the SHA1 algorithm.
+The hooks are applied to the value in the order they are defined. This means that the above line will convert the value of `email` to lower-case *first*, then hash that lower-case value using the SHA1 algorithm.
 
 ### Markers
 
-There are a small handful of 'markers' that can be added to the front of a token value. These markers provide some common behaviour without the need of overly verbose hooks. Any number of markers may be added to a token, the syntax being:
+There are a small handful of 'markers' that can prefix a token. These markers provide some common behaviour without the need of overly verbose hooks. Any number of markers may be added to a token, the syntax being:
 
 <pre>
 {{ ?value }}
