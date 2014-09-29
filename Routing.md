@@ -46,7 +46,7 @@ public function getPost(Request $request)
 The `Tempest\HTTP\Request` class provides a `redirect()` method. If this is called, the application will perform a redirect and *abort further code execution* for the current request. A redirect might look like:
 
 <pre>
-public function home(Request $request)
+public function secureArea(Request $request)
 {
     if($notLoggedIn)
     {
