@@ -6,7 +6,8 @@ In a typical scenario, routes are defined in the site configuration. Each item i
 "/uri" => "ResponseClass::responseMethod"
    ^             ^               ^
    |             |               |
-   |             |               +----- An optional method within the response class. If this is not provided,
+   |             |               +----- An optional method within the
+   |             |                      response class. If this is not provided,
    |             |                      the application will attempt to find and call a method named 'index'.
    |             +----- The class that will handle the request.
    +----- The input URI to handle.
