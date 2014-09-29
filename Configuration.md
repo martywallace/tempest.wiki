@@ -29,4 +29,8 @@ In this case, we can access the value of the service endpoint like so:
 $endpoint = Config::data("service.endpoint");
 </pre>
 
-When dealing with potentially unset configuration data, a default value may be passed to the <code>data()</code> method. The default value defaults to <code>null</code>.
+When dealing with potentially unset configuration data, a default value may be passed to the <code>data()</code> method. The default value is <code>null</code> if one was not provided. Example:
+
+<pre>
+echo Config::data("timezone", "Australia/Sydney");
+</pre>
