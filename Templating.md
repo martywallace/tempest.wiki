@@ -35,7 +35,30 @@ The provided templating markup is pretty typical, for example:
                                  then by hookB.
 </pre>
 
-### Usage &amp; binding
+### Loading &amp; creating
+
+Templates can be created via either of the following two methods:
+
+<pre>
+$template = new Template('Some {{ content }}.'); // or
+$template = Template::create('Some {{ content }}.');
+</pre>
+
+Both methods produce the same result; the latter is a convenience method provided to clean up single-line create-and-bind actions like the below:
+
+<pre>
+$template = Template::create('Hi {{ name }}!')->bind(["name" => "Marty"]);
+</pre>
+
+Template content can be stored as files within your application and loaded via the static `load()` method. This is the recommended way to work with templates, as it keeps HTML out of your PHP scripts, making markup easier to locate and greatly improving workflow in a team made up of separate back-end and front-end developers. Example usage:
+
+<pre>
+$template = Template::load("my-template.html");
+</pre>
+
+The provided path is relative to `client/templates/` by default, but can be changed in the `config.php`. Once a template has been loaded, its contents are stored in memory, meaning subsequent `load()` calls on the same file will not re-load the target file.
+
+### Binding data
 
 Data is bound to a template using the `bind()` method. A simple example to provide a value for `{{ value }}` would be:
 
