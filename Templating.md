@@ -57,5 +57,6 @@ $template->bind(["name" => "Daniel"], "daniel");
 Many of the Template methods are chainable, allowing you write the above sample like so:
 
 <pre>
-$template->bind(["name" => "Marty"], "marty")->bind(["name" => "Daniel"], "daniel");
+$template->bind(["name" => "Marty"], "marty")
+    ->bind(["name" => "Daniel"], "daniel");
 </pre>
