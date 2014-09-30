@@ -118,6 +118,16 @@ $batch = $template->batch([], Template::create("&lt;li&gt;No results.&lt;/li&gt;
 
 If the 2nd argument is omitted and the collection is empty, the result template will be empty.
 
+Batching also works with an array of key => value pairs using the `{{ key }}` and `{{ value }}` tokens in your template:
+
+<pre>
+$template = Template::create('&lt;option value="{{ key }}"&gt;{{ value }}&lt;/option&gt;');
+$batch = $template->batch([
+    "some-value" => "Some Value",
+    "another-value" => "Another Value"
+]);
+</pre>
+
 ### Hooks
 
 Hooks allow bound data to be manipulated via the template markup. Hooks are added to a template token using `: hook` syntax, e.g.
