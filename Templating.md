@@ -35,6 +35,12 @@ The provided templating markup is pretty typical, for example:
                                  then by hookB.
 </pre>
 
+The `~/` phrase is also provided. It allows you to reference the application root from your templates. For example, external JavaScript may be added to the page via:
+
+<pre>
+&lt;script src="~/client/js/script.js"&gt;&lt;/script&gt;
+</pre>
+
 ### Loading &amp; creating
 
 Templates can be created via either of the following two methods:
