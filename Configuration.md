@@ -1,5 +1,3 @@
-# Configuration.
-
 Tempest includes an inbuilt method for managing configuration across different environments. This happens via the [`Configuration`](http://reference.tempest.martywallace.com/classes/Tempest.Configuration.html) class.
 
 ## Providing Configuration.
