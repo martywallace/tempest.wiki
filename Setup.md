@@ -21,4 +21,4 @@ Once you define your application class, you can use it's inherited static [`get(
 $app = App::get();
 ```
 
-> Note: Using `App::instantiate()` will also return an instance of `App` and only instantiate the application *once*. It is perfectly valid to wrap it in a global function that returns your `App` instance (the [template](https://github.com/MartyWallace/tempest-template) actually does this itself).
+> Note: Using `App::instantiate()` will also return an instance of `App` and only instantiate the application *once*. It is perfectly valid to wrap it in a global function that returns your `App` instance (the [template actually does this itself](https://github.com/MartyWallace/tempest-template/blob/master/public/index.php#L10-L12)).
