@@ -91,7 +91,7 @@ There are a handful of inbuild configuration options too:
 		<tr>
 			<td><code>db: string</code></td>
 			<td>-</td>
-			<td>If defined, provides the connection details used by the internal database service. The value expected in a string in the following format: <code>mysql://user:password@host/database</code>.</td>
+			<td>If defined, provides the connection details used by the internal database service. The value expected in a string in the following format: <code>user:password@host/database</code>. Note that dropping <code>:password</code> is also valid for empty password (typical for your development environment).</td>
 		</tr>
 		<tr>
 			<th colspan="4">Paths</th>
